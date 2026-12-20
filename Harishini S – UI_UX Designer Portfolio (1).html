@@ -198,13 +198,49 @@ h1{font:800 clamp(3.4rem,9.2vw,8rem)/.92 var(--head)!important}
 .tg2{display:flex;align-items:center;gap:12px;font-weight:600}.sw2{width:54px;height:30px;border-radius:999px;border:2px solid var(--ink);background:transparent;position:relative;cursor:pointer;transition:background .3s}.sw2::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.sw2[aria-checked="true"]{background:var(--lime)}.sw2[aria-checked="true"]::after{transform:translateX(24px)}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,90px);background:var(--blk);color:var(--lime);padding:10px 20px;border-radius:999px;font-weight:700;z-index:95;border:1px solid var(--lime);transition:transform .4s cubic-bezier(.2,.8,.2,1)}#toast.on{transform:translate(-50%,0)}
 @media (max-width:900px){.tools{display:none}.sw{grid-template-columns:repeat(2,1fr)}.ds{grid-template-columns:1fr}.fr{width:170px}.ar{width:56px}}
+
+.rl{position:absolute;z-index:2;pointer-events:none;background-color:rgba(255,255,255,.04);color:rgba(255,255,255,.35)}
+.rt{left:0;right:0;top:0;height:16px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 1px,transparent 1px 100px);background-size:100% 5px,100% 11px;background-repeat:no-repeat;background-position:0 100%,0 100%}
+.rv2{top:0;bottom:0;left:0;width:16px;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.28) 0 1px,transparent 1px 10px),repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 1px,transparent 1px 100px);background-size:5px 100%,11px 100%;background-repeat:no-repeat;background-position:100% 0,100% 0}
+.gl{position:absolute;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;background:rgba(198,240,0,.45)}
+.gx{top:0;bottom:0;width:1px;left:0}.gy{left:0;right:0;height:1px;top:0}
+.gc{position:absolute;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s;background:var(--lime);color:var(--blk);font:700 .68rem var(--text);padding:2px 7px;border-radius:4px;white-space:nowrap;top:0;left:0}
+.gl.on,.gc.on{opacity:1}
+.col{position:absolute;z-index:6;display:flex;align-items:flex-start;gap:2px;pointer-events:none;color:var(--c)}
+.col svg{width:20px;height:20px;fill:currentColor}.col span{background:var(--c);color:#fff;font:700 .72rem var(--text);padding:3px 9px;border-radius:0 8px 8px 8px;margin-top:12px;white-space:nowrap}
+.col1{--c:#A259FF;left:30%;top:50%;animation:w1 15s ease-in-out infinite}.col2{--c:#FF7A1A;left:58%;top:70%;animation:w2 18s ease-in-out infinite}
+@keyframes w1{0%,100%{transform:translate(0,0)}25%{transform:translate(150px,-90px)}50%{transform:translate(70px,120px)}75%{transform:translate(-90px,50px)}}
+@keyframes w2{0%,100%{transform:translate(0,0)}30%{transform:translate(-170px,-120px)}60%{transform:translate(-60px,-250px)}80%{transform:translate(60px,-60px)}}
+.dock{position:fixed;left:18px;bottom:18px;z-index:75;display:flex;gap:4px;padding:6px;border-radius:14px;background:#1E1E1E;border:1px solid #3a3a3a;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.dock button{display:flex;align-items:center;gap:8px;color:#d0d0d0;background:transparent;border:0;border-radius:9px;padding:8px 12px;font:600 .82rem var(--text);cursor:pointer;transition:background .2s,color .2s}
+.dock button:hover{background:#2e2e2e}.dock button[aria-pressed="true"]{background:#0D99FF;color:#fff}
+.dock kbd{font:600 .68rem var(--text);background:rgba(255,255,255,.12);border-radius:4px;padding:1px 6px}
+.dock svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#itip{position:fixed;left:0;top:0;z-index:99;pointer-events:none;background:#0D99FF;color:#fff;font:500 .74rem/1.5 var(--text);padding:6px 10px;border-radius:6px;display:none;white-space:nowrap}#itip b{display:block;font-weight:700}
+body.inspect *{outline:1px solid rgba(13,153,255,.4);outline-offset:-1px}
+body.inspect .dock,body.inspect .dock *,body.inspect #itip,body.inspect svg *,body.inspect canvas{outline:0}
+body.inspect .ih{outline:2px solid #0D99FF!important;background-color:rgba(13,153,255,.14)}
+body.inspect #itip{display:block}
+body.gray .cover,body.gray .sp,body.gray .fr img,body.gray .pics img,body.gray .me img,body.gray .portrait img,body.gray .pt img{filter:grayscale(1) contrast(1.05)}
+body.gray .ph img{filter:grayscale(1) drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+.cover,.sp,.fr img,.pics img,.me img{transition:filter .5s}
+.rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:14px;mix-blend-mode:difference;color:#fff}
+.rail a{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 .68rem var(--text);letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.rail i{width:7px;height:7px;border-radius:50%;background:currentColor;transition:all .3s}
+.rail span{opacity:0;transform:translateX(-6px);transition:all .3s}
+.rail a:hover,.rail a.on{opacity:1}.rail a:hover span,.rail a.on span{opacity:1;transform:none}.rail a.on i{width:11px;height:11px}
+@media (max-width:1300px){.rail{display:none}}
+@media (max-width:900px){.dock{left:auto;right:12px;bottom:12px}.dock kbd,.dock .lb{display:none}.rt,.rv2{display:none}}
+@media (hover:none){.dock [data-m="inspect"]{display:none}.col{display:none}}
+@media (prefers-reduced-motion:reduce){.col{animation:none}}
 </style>
 </head>
 <body>
 <div id="pre" aria-hidden="true"><div class="pc"><span id="pn">0</span><i>%</i></div><div class="pt2">Harishini S, portfolio</div><div class="pbar"><b id="pb"></b></div></div>
 <div class="prog" id="prog" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div>
+<div class="dock" id="dock" role="toolbar" aria-label="View modes"><button type="button" data-m="inspect" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM10 7h4a3 3 0 0 1 3 3v4"/></svg><span class="lb">Inspect</span><kbd>I</kbd></button><button type="button" data-m="gray" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18zM12 3v18"/></svg><span class="lb">Grayscale test</span><kbd>G</kbd></button></div><div id="itip" aria-hidden="true"></div><nav class="rail" id="rail" aria-label="Page sections"><a href="#top"><i></i><span>01 Intro</span></a><a href="#story"><i></i><span>02 Story</span></a><a href="#work"><i></i><span>03 Work</span></a><a href="#flow"><i></i><span>04 Flow</span></a><a href="#process"><i></i><span>05 Process</span></a><a href="#system"><i></i><span>06 System</span></a><a href="#about"><i></i><span>07 About</span></a><a href="#contact"><i></i><span>08 Contact</span></a></nav>
 <nav class="pill" id="pill" aria-label="Quick"><a href="#story">Story</a><a href="#work">Work</a><a href="#flow">Flow</a><a href="#about">About</a><button class="tt" aria-label="Toggle light and dark theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav>
-<header class="dark" id="top"><div class="aur" id="aur"></div><canvas id="net" aria-hidden="true"></canvas><div class="blob b1"></div><div class="blob b2"></div>
+<header class="dark" id="top"><div class="aur" id="aur"></div><canvas id="net" aria-hidden="true"></canvas><div class="rl rt"></div><div class="rl rv2"></div><div class="gl gx" id="gx"></div><div class="gl gy" id="gy"></div><div class="gc" id="gc"></div><div class="blob b1"></div><div class="blob b2"></div>
 <div class="wrap"><div class="nav"><a class="logo" href="#top"><i>HS</i><span>Harishini S<small>UI/UX Designer</small></span></a><nav aria-label="Main"><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a><button class="tt" aria-label="Toggle light and dark theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></nav></div>
 <div class="hgrid"><div><p class="kick"><span id="scr">Harishini S</span> / Chennai / Remote</p>
 <h1 id="h1"><span class="ln"><span>UI/UX</span></span><span class="ln"><span><em>Designer</em></span></span></h1>
@@ -332,6 +368,18 @@ addEventListener('pointermove',function(e){if(dg)fc.scrollLeft=sl-(e.clientX-sx)
 var ts=$('#toast'),tt2;function toast(m){ts.textContent=m;ts.classList.add('on');clearTimeout(tt2);tt2=setTimeout(function(){ts.classList.remove('on')},1700)}
 $$('.sw button').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.c;function ok(){toast('Copied '+c)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(ok,function(){toast(c)})}else{toast(c)}})});
 var sw2=$('.sw2');sw2.addEventListener('click',function(){sw2.setAttribute('aria-checked',sw2.getAttribute('aria-checked')==='true'?'false':'true')});
+
+var inspTip=$('#itip'),ihEl=null,modes={inspect:false,gray:false};
+function setMode(m,on){modes[m]=on;body.classList.toggle(m==='inspect'?'inspect':'gray',on);$$('.dock [data-m="'+m+'"]').forEach(function(b){b.setAttribute('aria-pressed',on?'true':'false')});if(m==='inspect'&&!on&&ihEl){ihEl.classList.remove('ih');ihEl=null}
+toast(on?(m==='inspect'?'Inspect mode: hover any element to see its size and type':'Grayscale test: does the hierarchy still read without color?'):(m==='inspect'?'Inspect mode off':'Grayscale test off'))}
+$$('.dock button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.m,!modes[b.dataset.m])})});
+addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target;if(t&&(/INPUT|TEXTAREA/.test(t.tagName)||t.isContentEditable))return;var k=e.key.toLowerCase();if(k==='i')setMode('inspect',!modes.inspect);else if(k==='g')setMode('gray',!modes.gray);else if(k==='t')theme()});
+var rf=0;d.addEventListener('pointermove',function(e){if(!modes.inspect||rf)return;var t=e.target,x=e.clientX,y=e.clientY;rf=requestAnimationFrame(function(){rf=0;if(!t||t.closest('.dock')||t===inspTip||t===d.documentElement||t===body)return;if(ihEl&&ihEl!==t)ihEl.classList.remove('ih');ihEl=t;t.classList.add('ih');var r=t.getBoundingClientRect(),cs=getComputedStyle(t),cn=(typeof t.className==='string'&&t.className.trim())?'.'+t.className.trim().split(/\s+/)[0]:'';inspTip.innerHTML='<b>'+t.tagName.toLowerCase()+cn+'</b>'+Math.round(r.width)+' × '+Math.round(r.height)+'<br>'+cs.fontSize+' / '+cs.fontFamily.split(',')[0].replace(/"/g,'')+'<br>'+cs.color;inspTip.style.transform='translate('+Math.min(x+16,innerWidth-230)+'px,'+Math.min(y+18,innerHeight-90)+'px)'})});
+var gx=$('#gx'),gy=$('#gy'),gc=$('#gc');
+if(!rm&&fine){hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;gx.style.transform='translateX('+x+'px)';gy.style.transform='translateY('+y+'px)';gc.style.transform='translate('+(x+12)+'px,'+(y+14)+'px)';gc.textContent='x '+Math.round(x)+'  y '+Math.round(y);gx.classList.add('on');gy.classList.add('on');gc.classList.add('on')});hero.addEventListener('pointerleave',function(){gx.classList.remove('on');gy.classList.remove('on');gc.classList.remove('on')})}
+var rl=$$('#rail a'),rs2=['top','story','work','flow','process','system','about','contact'].map(function(i){return d.getElementById(i)});
+function rn(){var c=0;rs2.forEach(function(e,i){if(e&&e.getBoundingClientRect().top<innerHeight*.5)c=i});rl.forEach(function(a,i){a.classList.toggle('on',i===c)})}
+addEventListener('scroll',rn,{passive:true});rn();
 })();
 </script>
 </body>
